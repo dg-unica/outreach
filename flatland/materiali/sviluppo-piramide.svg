@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 355 355" width="355" height="355" role="img">
+<title>Sviluppo di una delle tre piramidi</title>
+<polygon points="7.8,247.4 21.2,263.4 94.4,263.4 107.8,247.4" fill="#e3dccb" stroke="none"/>
+<polygon points="7.8,247.4 6.0,226.6 87.0,145.6 107.8,147.4" fill="#e3dccb" stroke="none"/>
+<polygon points="107.8,347.4 128.6,349.2 209.6,268.2 207.8,247.4" fill="#e3dccb" stroke="none"/>
+<polygon points="349.2,247.4 347.5,226.6 228.0,142.1 207.8,147.4" fill="#e3dccb" stroke="none"/>
+<polygon points="107.8,247.4 107.8,147.4 7.8,247.4" fill="#efe4cc" stroke="none"/>
+<polygon points="107.8,247.4 207.8,247.4 107.8,347.4" fill="#efe4cc" stroke="none"/>
+<polygon points="107.8,147.4 207.8,147.4 107.8,6.0" fill="#efe4cc" stroke="none"/>
+<polygon points="207.8,247.4 207.8,147.4 349.2,247.4" fill="#efe4cc" stroke="none"/>
+<polygon points="107.8,247.4 207.8,247.4 207.8,147.4 107.8,147.4" fill="#d8ccb2" stroke="none"/>
+<line x1="107.8" y1="247.4" x2="207.8" y2="247.4" stroke="#1d2533" stroke-width="1" stroke-dasharray="5 4"/>
+<line x1="207.8" y1="247.4" x2="207.8" y2="147.4" stroke="#1d2533" stroke-width="1" stroke-dasharray="5 4"/>
+<line x1="207.8" y1="147.4" x2="107.8" y2="147.4" stroke="#1d2533" stroke-width="1" stroke-dasharray="5 4"/>
+<line x1="107.8" y1="147.4" x2="107.8" y2="247.4" stroke="#1d2533" stroke-width="1" stroke-dasharray="5 4"/>
+<line x1="7.8" y1="247.4" x2="107.8" y2="247.4" stroke="#1d2533" stroke-width="1" stroke-dasharray="5 4"/>
+<line x1="7.8" y1="247.4" x2="107.8" y2="147.4" stroke="#1d2533" stroke-width="1" stroke-dasharray="5 4"/>
+<line x1="107.8" y1="347.4" x2="207.8" y2="247.4" stroke="#1d2533" stroke-width="1" stroke-dasharray="5 4"/>
+<line x1="349.2" y1="247.4" x2="207.8" y2="147.4" stroke="#1d2533" stroke-width="1" stroke-dasharray="5 4"/>
+<polygon points="107.8,247.4 107.8,347.4 128.6,349.2 209.6,268.2 207.8,247.4 349.2,247.4 347.5,226.6 228.0,142.1 207.8,147.4 107.8,6.0 107.8,147.4 87.0,145.6 6.0,226.6 7.8,247.4 21.2,263.4 94.4,263.4" fill="none" stroke="#1d2533" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="157.8" y="202.4" font-size="15" font-family="Iowan Old Style, Palatino, Georgia, serif" fill="#1d2533" text-anchor="middle">base</text>
+<text x="57.8" y="258.9" font-size="10" font-style="italic" font-family="Iowan Old Style, Palatino, Georgia, serif" fill="#1d2533" text-anchor="middle">colla</text>
+<text x="52.2" y="195.3" font-size="10" font-style="italic" font-family="Iowan Old Style, Palatino, Georgia, serif" fill="#1d2533" text-anchor="middle">colla</text>
+<text x="163.5" y="306.6" font-size="10" font-style="italic" font-family="Iowan Old Style, Palatino, Georgia, serif" fill="#1d2533" text-anchor="middle">colla</text>
+<text x="283.1" y="194.4" font-size="10" font-style="italic" font-family="Iowan Old Style, Palatino, Georgia, serif" fill="#1d2533" text-anchor="middle">colla</text>
+<circle cx="7.8" cy="247.4" r="3.2" fill="#ba271a"/>
+<circle cx="107.8" cy="347.4" r="3.2" fill="#ba271a"/>
+<circle cx="107.8" cy="6.0" r="3.2" fill="#ba271a"/>
+<circle cx="349.2" cy="247.4" r="3.2" fill="#ba271a"/>
+</svg>
