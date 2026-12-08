@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 330" width="420" height="330" role="img">
+<title>Il modello dell'ombra del tesseract</title>
+<line x1="167.8" y1="221.7" x2="167.8" y2="30.0" stroke="#d99a1e" stroke-width="4" stroke-linecap="round"/>
+<line x1="167.8" y1="221.7" x2="188.9" y2="197.3" stroke="#ba271a" stroke-width="4" stroke-linecap="round"/>
+<line x1="167.8" y1="221.7" x2="347.9" y2="254.4" stroke="#2c558f" stroke-width="4" stroke-linecap="round"/>
+<line x1="72.1" y1="283.3" x2="167.8" y2="221.7" stroke="#1f9e89" stroke-width="4" stroke-linecap="round"/>
+<line x1="167.8" y1="30.0" x2="188.9" y2="101.5" stroke="#ba271a" stroke-width="4" stroke-linecap="round"/>
+<line x1="188.9" y1="197.3" x2="188.9" y2="101.5" stroke="#d99a1e" stroke-width="4" stroke-linecap="round"/>
+<line x1="188.9" y1="197.3" x2="279.0" y2="213.7" stroke="#2c558f" stroke-width="4" stroke-linecap="round"/>
+<line x1="347.9" y1="254.4" x2="279.0" y2="213.7" stroke="#ba271a" stroke-width="4" stroke-linecap="round"/>
+<line x1="167.8" y1="30.0" x2="347.9" y2="62.7" stroke="#2c558f" stroke-width="4" stroke-linecap="round"/>
+<line x1="141.0" y1="228.1" x2="188.9" y2="197.3" stroke="#1f9e89" stroke-width="4" stroke-linecap="round"/>
+<line x1="347.9" y1="254.4" x2="347.9" y2="62.7" stroke="#d99a1e" stroke-width="4" stroke-linecap="round"/>
+<line x1="188.9" y1="101.5" x2="279.0" y2="117.9" stroke="#2c558f" stroke-width="4" stroke-linecap="round"/>
+<line x1="279.0" y1="213.7" x2="279.0" y2="117.9" stroke="#d99a1e" stroke-width="4" stroke-linecap="round"/>
+<line x1="72.1" y1="91.6" x2="167.8" y2="30.0" stroke="#1f9e89" stroke-width="4" stroke-linecap="round"/>
+<line x1="141.0" y1="132.3" x2="188.9" y2="101.5" stroke="#1f9e89" stroke-width="4" stroke-linecap="round"/>
+<line x1="347.9" y1="62.7" x2="279.0" y2="117.9" stroke="#ba271a" stroke-width="4" stroke-linecap="round"/>
+<line x1="72.1" y1="283.3" x2="141.0" y2="228.1" stroke="#ba271a" stroke-width="4" stroke-linecap="round"/>
+<line x1="231.1" y1="244.5" x2="279.0" y2="213.7" stroke="#1f9e89" stroke-width="4" stroke-linecap="round"/>
+<line x1="252.2" y1="316.0" x2="347.9" y2="254.4" stroke="#1f9e89" stroke-width="4" stroke-linecap="round"/>
+<line x1="141.0" y1="228.1" x2="141.0" y2="132.3" stroke="#d99a1e" stroke-width="4" stroke-linecap="round"/>
+<line x1="141.0" y1="228.1" x2="231.1" y2="244.5" stroke="#2c558f" stroke-width="4" stroke-linecap="round"/>
+<line x1="72.1" y1="283.3" x2="72.1" y2="91.6" stroke="#d99a1e" stroke-width="4" stroke-linecap="round"/>
+<line x1="231.1" y1="148.7" x2="279.0" y2="117.9" stroke="#1f9e89" stroke-width="4" stroke-linecap="round"/>
+<line x1="72.1" y1="283.3" x2="252.2" y2="316.0" stroke="#2c558f" stroke-width="4" stroke-linecap="round"/>
+<line x1="72.1" y1="91.6" x2="141.0" y2="132.3" stroke="#ba271a" stroke-width="4" stroke-linecap="round"/>
+<line x1="141.0" y1="132.3" x2="231.1" y2="148.7" stroke="#2c558f" stroke-width="4" stroke-linecap="round"/>
+<line x1="231.1" y1="244.5" x2="231.1" y2="148.7" stroke="#d99a1e" stroke-width="4" stroke-linecap="round"/>
+<line x1="252.2" y1="316.0" x2="231.1" y2="244.5" stroke="#ba271a" stroke-width="4" stroke-linecap="round"/>
+<line x1="252.2" y1="124.3" x2="347.9" y2="62.7" stroke="#1f9e89" stroke-width="4" stroke-linecap="round"/>
+<line x1="72.1" y1="91.6" x2="252.2" y2="124.3" stroke="#2c558f" stroke-width="4" stroke-linecap="round"/>
+<line x1="252.2" y1="124.3" x2="231.1" y2="148.7" stroke="#ba271a" stroke-width="4" stroke-linecap="round"/>
+<line x1="252.2" y1="316.0" x2="252.2" y2="124.3" stroke="#d99a1e" stroke-width="4" stroke-linecap="round"/>
+<circle cx="72.1" cy="283.3" r="4.2" fill="#8a8170"/>
+<circle cx="72.1" cy="91.6" r="4.2" fill="#8a8170"/>
+<circle cx="167.8" cy="221.7" r="4.2" fill="#8a8170"/>
+<circle cx="167.8" cy="30.0" r="4.2" fill="#8a8170"/>
+<circle cx="252.2" cy="316.0" r="4.2" fill="#8a8170"/>
+<circle cx="252.2" cy="124.3" r="4.2" fill="#8a8170"/>
+<circle cx="347.9" cy="254.4" r="4.2" fill="#8a8170"/>
+<circle cx="347.9" cy="62.7" r="4.2" fill="#8a8170"/>
+<circle cx="141.0" cy="228.1" r="4.2" fill="#8a8170"/>
+<circle cx="141.0" cy="132.3" r="4.2" fill="#8a8170"/>
+<circle cx="188.9" cy="197.3" r="4.2" fill="#8a8170"/>
+<circle cx="188.9" cy="101.5" r="4.2" fill="#8a8170"/>
+<circle cx="231.1" cy="244.5" r="4.2" fill="#8a8170"/>
+<circle cx="231.1" cy="148.7" r="4.2" fill="#8a8170"/>
+<circle cx="279.0" cy="213.7" r="4.2" fill="#8a8170"/>
+<circle cx="279.0" cy="117.9" r="4.2" fill="#8a8170"/>
+<text x="162.1" y="321.7" font-size="14" text-anchor="middle" fill="#1d2533" stroke="#f6f2e8" stroke-width="5" stroke-linejoin="round" paint-order="stroke" font-family="Iowan Old Style, Palatino, Georgia, serif">12 cm</text>
+<text x="186.1" y="131.5" font-size="14" text-anchor="middle" fill="#1d2533" stroke="#f6f2e8" stroke-width="5" stroke-linejoin="round" paint-order="stroke" font-family="Iowan Old Style, Palatino, Georgia, serif">6 cm</text>
+<text x="275.6" y="290.3" font-size="14" text-anchor="middle" fill="#1d2533" stroke="#f6f2e8" stroke-width="5" stroke-linejoin="round" paint-order="stroke" font-family="Iowan Old Style, Palatino, Georgia, serif">5,2 cm</text>
+</svg>
