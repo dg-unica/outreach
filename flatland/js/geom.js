@@ -211,6 +211,16 @@ window.Geo = (function () {
       onFrame();
       if (playing) requestAnimationFrame(tick);
     }
+    // Quando si sceglie un'altra figura o un'altra vista (pulsanti .seg della stessa scheda),
+    // l'animazione si ferma e torna all'inizio. Il controllo avviene prima (fase di cattura)
+    // dei comandi della sezione, che possono poi scegliere un altro punto di partenza.
+    var box = slider.closest('.card') || slider.closest('section');
+    if (box) box.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('.seg button');
+      if (!b || !box.contains(b) || b.classList.contains('on')) return;
+      stop(); holdUntil = 0;
+      slider.value = min;
+    }, true);
     button.addEventListener('click', function () {
       if (playing) { stop(); return; }
       if (+slider.value >= max) slider.value = min;
