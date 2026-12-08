@@ -135,7 +135,10 @@
           G.seg(ctx, pr(onGround(place(F.T(e[0], a)))), pr(onGround(place(F.T(e[1], a)))), C[G.AXES[e[2]]], 1.6, 0.85, null);
         });
       });
-      var lab = pr([X1 - 0.25, Y0 + 0.25, Z0]);
+      ctx.restore();
+      // la scritta fuori dal ritaglio del piano, cosi' non viene tagliata
+      var lab = pr([X1 - 0.25, Y0 + 0.45, Z0]);
+      ctx.save();
       ctx.font = 'italic 13px ' + G.serif(); ctx.fillStyle = 'rgba(29,37,51,0.55)'; ctx.textAlign = 'right';
       ctx.fillText('Flatland', lab.x, lab.y);
       ctx.restore();
