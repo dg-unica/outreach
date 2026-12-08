@@ -4,8 +4,10 @@
 (function () {
   'use strict';
   var G = window.Geo, C = G.COL;
-  var root = document.getElementById('tesseract');
-  if (!root) return;
+  var sec = document.getElementById('tesseract');
+  if (!sec) return;
+  // nella sezione c'e' anche il cubo con la sua ombra (ombra-cubo.js): qui si usa solo la scheda del tesseract
+  var root = sec.querySelector('.card[data-tess]') || sec;
 
   var cv = root.querySelector('canvas');
   var sliders = {};

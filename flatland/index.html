@@ -1059,7 +1059,43 @@
       <ul class="legend" aria-label="I colori delle direzioni"><li><span class="swatch" style="background:var(--x)"></span><b>x</b> destra &ndash; sinistra</li><li><span class="swatch" style="background:var(--y)"></span><b>y</b> avanti &ndash; indietro</li><li><span class="swatch" style="background:var(--z)"></span><b>z</b> su &ndash; gi&ugrave;</li><li><span class="swatch" style="background:var(--w)"></span><b>w</b> la quarta direzione</li></ul>
       <p class="legend-note">Ogni spigolo ha il colore della sua direzione. Quando vedete il <span style="color:var(--w);font-weight:600">rosso</span>, state guardando la quarta dimensione.</p>
     </div>
-    <div class="card">
+    <div class="intro-steps">
+      <h3>Prima un passo indietro: l'ombra di un cubo su Flatland</h3>
+      <p>Il Quadrato non pu&ograve; vedere un cubo, ma pu&ograve; vederne l'<b>ombra</b> sul suo piano. Con la lampada
+        sopra il cubo, l'ombra &egrave; un quadrato dentro un quadrato: quello piccolo &egrave; l'ombra della faccia
+        pi&ugrave; lontana dalla lampada, e gli spigoli <span style="color:var(--z);font-weight:600">arancioni</span>
+        (la direzione <b>z</b>, che Flatland non ha) li collegano. Ruotando il cubo verso z, la sua ombra cambia forma,
+        anche se il cubo resta sempre uguale.</p>
+    </div>
+    <div class="card" id="ombra-cubo">
+      <figure>
+        <canvas class="wide" role="img" aria-label="Un cubo che ruota sopra il piano di Flatland e la sua ombra sul piano"></canvas>
+        <figcaption>Trascina per girare intorno &middot; i cursori ruotano il cubo verso la direzione z, quella che Flatland non ha</figcaption>
+      </figure>
+      <div class="controls">
+        <div class="sliders">
+          <label class="range"><span class="plane"><i class="dot" style="background:var(--x)"></i><i class="dot" style="background:var(--z)"></i>&nbsp;rotazione XZ</span>
+            <input autocomplete="off" type="range" name="xz" min="-180" max="180" step="any" value="0"></label>
+          <label class="range"><span class="plane"><i class="dot" style="background:var(--y)"></i><i class="dot" style="background:var(--z)"></i>&nbsp;rotazione YZ</span>
+            <input autocomplete="off" type="range" name="yz" min="-180" max="180" step="any" value="0"></label>
+        </div>
+        <div class="seg" role="group" aria-label="Da dove viene la luce">
+          <button type="button" data-luce="lampada" class="on" aria-pressed="true">Lampada</button>
+          <button type="button" data-luce="sole" aria-pressed="false">Sole</button>
+        </div>
+        <button type="button" class="btn play">&#9654; Ruota da solo</button>
+        <button type="button" class="btn reset">Ricomincia</button>
+      </div>
+      <p class="note">Con la <b>lampada</b> i raggi partono da un punto e l'ombra &egrave; in prospettiva; con il <b>sole</b>
+        i raggi sono paralleli. Le stesse due luci si possono scegliere per il tesseract qui sotto.</p>
+    </div>
+    <div class="intro-steps">
+      <h3>Un gradino pi&ugrave; su: l'ombra dell'ipercubo nel nostro spazio</h3>
+      <p>Ora tutto sale di una dimensione: al posto del cubo c'&egrave; l'ipercubo, al posto del piano di Flatland
+        c'&egrave; il nostro spazio, e al posto di z c'&egrave; la quarta direzione
+        <span style="color:var(--w);font-weight:600">w</span>. Il quadrato dentro il quadrato diventa un cubo dentro un cubo.</p>
+    </div>
+    <div class="card" data-tess>
       <figure>
         <canvas class="wide" role="img" aria-label="Proiezione di un ipercubo che ruota nella quarta dimensione"></canvas>
         <figcaption>Trascina per girare intorno &middot; i cursori ruotano il tesseract nella quarta dimensione</figcaption>
@@ -1074,8 +1110,8 @@
             <input autocomplete="off" type="range" name="zw" min="-180" max="180" step="any" value="0"></label>
         </div>
         <div class="seg" role="group" aria-label="Tipo di proiezione">
-          <button type="button" data-proj="prospettiva" class="on" aria-pressed="true">Prospettiva</button>
-          <button type="button" data-proj="ombra" aria-pressed="false">Ombra parallela</button>
+          <button type="button" data-proj="prospettiva" class="on" aria-pressed="true">Lampada</button>
+          <button type="button" data-proj="ombra" aria-pressed="false">Sole</button>
         </div>
         <label class="check"><input autocomplete="off" type="checkbox" name="hl"> Evidenzia uno dei due cubi</label>
         <button type="button" class="btn play">&#9654; Ruota da solo</button>
@@ -1138,11 +1174,11 @@
           <p>L'animazione fa esattamente la stessa cosa, un piano pi&ugrave; su: disegna l'ombra di un ipercubo nel
             nostro spazio. Ogni punto dell'ipercubo ha quattro coordinate <span class="formula">(x, y, z, w)</span>.</p>
           <ul>
-            <li><b>Ombra parallela</b>: si cancella semplicemente la quarta coordinata.</li>
+            <li><b>Ombra parallela</b> (pulsante <b>Sole</b>): si cancella semplicemente la quarta coordinata.</li>
           </ul>
           <p class="formula">(x, y, z, w) &nbsp;&rarr;&nbsp; (x, y, z)</p>
           <ul>
-            <li><b>Prospettiva</b>: si immagina una lampada a distanza <span class="formula">d</span> nella direzione
+            <li><b>Prospettiva</b> (pulsante <b>Lampada</b>): si immagina una lampada a distanza <span class="formula">d</span> nella direzione
               <span style="color:var(--w);font-weight:600">w</span>, e ogni punto si ingrandisce tanto pi&ugrave; quanto &egrave; vicino alla lampada:</li>
           </ul>
           <p class="formula">(x, y, z, w) &nbsp;&rarr;&nbsp; k &middot; (x, y, z), &nbsp;&nbsp; con &nbsp; k = d / (d &minus; w)</p>
@@ -1223,6 +1259,10 @@
           <button type="button" data-n="3" class="on" aria-pressed="true">Cubo</button>
           <button type="button" data-n="4" aria-pressed="false">Ipercubo</button>
         </div>
+        <div class="seg" role="group" aria-label="Da dove viene la luce">
+          <button type="button" data-luce="lampada" class="on" aria-pressed="true">Lampada</button>
+          <button type="button" data-luce="sole" aria-pressed="false">Sole</button>
+        </div>
         <label class="range">Apertura
           <input autocomplete="off" type="range" name="open" min="0" max="100" step="any" value="0">
         </label>
@@ -1232,7 +1272,7 @@
         <em>perpendicolare</em> a lei: <span style="color:var(--x);font-weight:600">x</span>,
         <span style="color:var(--y);font-weight:600">y</span>, <span style="color:var(--z);font-weight:600">z</span>,
         <span style="color:var(--w);font-weight:600">w</span>. Le facce opposte hanno lo stesso colore.
-        Sotto il cubo, una luce dall&rsquo;alto proietta la sua <b>ombra</b> su un piano: &egrave; quello che vedrebbe un abitante di Flatland. Quando il cubo &egrave; tutto aperto, l&rsquo;ombra &egrave; lo sviluppo.
+        Sotto il cubo, una <b>lampada</b> (o il <b>sole</b>) proietta la sua <b>ombra</b> sul piano di Flatland: &egrave; quello che vedrebbe un abitante di Flatland. Anche per l&rsquo;ipercubo si pu&ograve; scegliere: la lampada d&agrave; l&rsquo;ombra in prospettiva, il sole quella parallela, come nella sezione 7. Quando il cubo &egrave; tutto aperto, l&rsquo;ombra &egrave; lo sviluppo.
         Per il cubo possiamo vedere <b>sia</b> il cubo che si apre nello spazio <b>sia</b> la sua proiezione sul piano.
         Per l&rsquo;ipercubo invece possiamo vedere <b>solo la proiezione</b>: quella che si muove sullo schermo &egrave; l&rsquo;ombra
         nel nostro spazio 3D di un ipercubo che si apre in quattro dimensioni, proprio come l&rsquo;ombra grigia &egrave; tutto
@@ -1947,6 +1987,7 @@
 <script src="js/dimensione.js"></script>
 <script src="js/piramidi.js"></script>
 <script src="js/costruzione.js"></script>
+<script src="js/ombra-cubo.js"></script>
 <script src="js/tesseract.js"></script>
 <script src="js/sviluppi.js"></script>
 <script src="js/sezioni4d.js"></script>
