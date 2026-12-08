@@ -1,0 +1,341 @@
+/* Flatland — prototipo di stile
+   Regola dei colori: i 4 colori di direzione (x, y, z, w) si usano SOLO per le direzioni.
+   Tutto il resto dell'interfaccia e' inchiostro su carta. */
+:root {
+  --paper: #f6f2e8;
+  --card: #fffdf8;
+  --canvas: #fbf8f1;
+  --ink: #1d2533;
+  --muted: #646b78;
+  --line: #e2d9c6;
+  --soft: #efe8d8;
+  --x: #2c558f;   /* blu UniCA      */
+  --y: #1f9e89;   /* verde acqua    */
+  --z: #d99a1e;   /* ocra           */
+  --w: #ba271a;   /* rosso UniCA: la quarta direzione */
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 17px/1.55 var(--sans);
+}
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+h1, h2 { font-family: var(--serif); font-weight: 600; line-height: 1.1; }
+h2 { font-size: clamp(1.5rem, 3.4vw, 2rem); margin: 0 0 .3em; }
+p { margin: 0 0 .8em; }
+
+/* ---------- testata ---------- */
+.hero { padding: 56px 0 32px; border-bottom: 1px solid var(--line); }
+.kicker {
+  margin: 0;
+  font-size: .78rem; font-weight: 600;
+  letter-spacing: .14em; text-transform: uppercase;
+  color: var(--muted);
+}
+/* logo "Math goes to the Movie" accanto alla riga sopra il titolo */
+.kicker.brand { display: flex; align-items: center; gap: 16px; }
+.kicker.brand img { width: 72px; height: 72px; flex: none; }
+.kicker.brand span { font-size: 1.05rem; letter-spacing: .12em; }
+h1 { font-size: clamp(2.6rem, 7vw, 4.4rem); margin: .15em 0 .25em; }
+h1 span {
+  display: block; margin-top: .25em;
+  font-size: .42em; font-weight: 400; font-style: italic; color: var(--muted);
+}
+.lead { max-width: 44em; font-size: 1.1rem; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; padding: 0; list-style: none; }
+.legend li {
+  display: flex; align-items: center; gap: 9px;
+  padding: 6px 14px 6px 10px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 999px;
+  font-size: .9rem;
+}
+.legend b { font-family: var(--serif); font-size: 1.05rem; }
+.swatch { width: 26px; height: 4px; border-radius: 2px; flex: none; }
+.legend-note { font-size: .88rem; color: var(--muted); margin-top: 10px; }
+
+/* ---------- moduli ---------- */
+.module { padding: 52px 0; border-bottom: 1px solid var(--line); }
+.module-head { display: flex; gap: 16px; align-items: flex-start; max-width: 50em; }
+.num {
+  flex: none; width: 42px; height: 42px; margin-top: 2px;
+  display: grid; place-items: center;
+  border: 2px solid var(--ink); border-radius: 50%;
+  font-family: var(--serif); font-weight: 700; font-size: 1.15rem;
+}
+
+.card {
+  margin-top: 22px; padding: 18px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+}
+.views { display: grid; grid-template-columns: 3fr 2fr; gap: 16px; }
+@media (max-width: 760px) { .views { grid-template-columns: 1fr; } }
+
+figure { margin: 0; }
+canvas {
+  display: block; width: 100%; aspect-ratio: 4 / 3;
+  background: var(--canvas); border-radius: 10px;
+  touch-action: none; cursor: grab;
+}
+canvas.wide { aspect-ratio: 2 / 1; }
+canvas.static { cursor: default; touch-action: auto; }
+canvas.view2d { aspect-ratio: 1 / 1; }
+canvas.grabbing { cursor: grabbing; }
+figcaption { margin-top: 6px; font-size: .82rem; color: var(--muted); }
+
+.readout { margin: 16px 0 4px; font-size: 1.15rem; min-height: 1.6em; }
+.readout b { font-family: var(--serif); font-size: 1.3rem; }
+
+/* ---------- comandi ---------- */
+.controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px 24px; margin-top: 12px; }
+.seg { display: inline-flex; border: 1px solid var(--ink); border-radius: 10px; overflow: hidden; }
+.seg button {
+  border: 0; background: transparent; color: var(--ink);
+  padding: 8px 14px; font: inherit; font-size: .92rem; cursor: pointer;
+}
+.seg button + button { border-left: 1px solid var(--ink); }
+.seg button.on { background: var(--ink); color: #fff; }
+
+.btn {
+  border: 1px solid var(--ink); background: transparent; color: var(--ink);
+  border-radius: 10px; padding: 8px 16px; font: inherit; font-size: .92rem; cursor: pointer;
+}
+.btn.on { background: var(--ink); color: #fff; }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--x); outline-offset: 2px; }
+
+.range { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 220px; font-size: .85rem; color: var(--muted); }
+.range input { width: 100%; accent-color: var(--ink); }
+.plane { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; color: var(--ink); }
+.dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+
+.check { display: inline-flex; align-items: center; gap: 8px; font-size: .92rem; cursor: pointer; }
+.check input { accent-color: var(--ink); width: 18px; height: 18px; }
+
+.sliders { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px 20px; width: 100%; }
+@media (max-width: 760px) { .sliders { grid-template-columns: 1fr; } }
+
+.try {
+  margin-top: 18px; padding: 14px 18px;
+  background: var(--soft); border-left: 4px solid var(--ink); border-radius: 0 10px 10px 0;
+  max-width: 50em;
+}
+.try b { font-family: var(--serif); }
+
+/* spiegazione a scomparsa */
+details.why { margin-top: 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
+details.why > summary {
+  cursor: pointer; padding: 12px 16px; font-family: var(--serif); font-weight: 600; list-style: none;
+}
+details.why > summary::-webkit-details-marker { display: none; }
+details.why > summary::before { content: '\25B8'; display: inline-block; width: 1.2em; transition: transform .2s; }
+details.why[open] > summary::before { transform: rotate(90deg); }
+.why-body { padding: 0 18px 16px; max-width: 46em; }
+.why-body h3 { font-family: var(--serif); font-size: 1.05rem; margin: 18px 0 6px; }
+.why-body ul { margin: 6px 0; padding-left: 1.3em; }
+p.formula {
+  font-size: 1.12rem; text-align: center; margin: 12px 0; white-space: normal;
+  padding: 8px 12px; background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+}
+
+.why-fig { margin: 14px auto; text-align: center; }
+.why-fig svg { width: 100%; max-width: 420px; height: auto; display: block; margin: 0 auto; }
+.why-fig figcaption { margin-top: 4px; }
+
+footer { padding: 34px 0 60px; font-size: .85rem; color: var(--muted); }
+
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+
+/* ---------- aggiunte per il percorso completo ---------- */
+.toc { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 8px 10px; padding: 0; list-style: none; counter-reset: toc; }
+.toc a {
+  display: inline-block; padding: 5px 12px; border-radius: 8px;
+  color: var(--ink); text-decoration: none; font-size: .9rem;
+  border: 1px solid var(--line); background: var(--card);
+}
+.toc a:hover { border-color: var(--ink); }
+.toc li { counter-increment: toc; }
+.toc a::before { content: counter(toc) ". "; color: var(--muted); }
+
+/* Intestazioni dei due capitoli (sezioni 1-9 e 10-12) */
+.chapter-head { padding: 64px 0 8px; border-top: 3px double var(--ink); margin-top: -1px; }
+.chapter-head.first { border-top: 0; padding-top: 48px; }
+.chapter-head h2 { font-size: clamp(1.9rem, 4.6vw, 2.8rem); margin: .25em 0 0; }
+.toc li.toc-chapter { counter-increment: none; flex-basis: 100%; margin-top: 6px; }
+.toc li.toc-chapter a {
+  padding: 2px 0; border: 0; background: none; font-family: var(--serif); font-style: italic; font-size: 1rem;
+  border-bottom: 1px solid var(--line); border-radius: 0;
+}
+.toc li.toc-chapter a::before { content: none; }
+.chapter { margin: 64px 0 -20px; font-size: .78rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+
+/* Formule in stile LaTeX: carattere tipo Computer Modern, lettere (variabili) in corsivo, parole e numeri in tondo.
+   Il corsivo delle variabili lo aggiunge geom.js avvolgendo le singole lettere in <i>. */
+.formula {
+  --math: "Latin Modern Roman", "CMU Serif", "STIX Two Text", "Cambria", "Times New Roman", serif;
+  font-family: var(--math); font-size: 1.08em; white-space: nowrap; font-style: normal; letter-spacing: 0;
+}
+.formula i { font-style: italic; padding-right: .04em; }
+.formula sup { font-size: .72em; line-height: 0; }
+.readout small { color: var(--muted); font-size: .85rem; }
+
+.tablebox { overflow-x: auto; }
+table.grid { border-collapse: collapse; margin-top: 16px; font-size: .95rem; min-width: 100%; }
+table.grid th, table.grid td { border: 1px solid var(--line); padding: 7px 12px; text-align: center; }
+table.grid thead th { font-family: var(--serif); background: var(--soft); }
+table.grid tbody th { text-align: left; font-weight: 500; color: var(--muted); background: var(--card); }
+table.grid td.cur, table.grid th.cur { background: #fff; font-weight: 700; box-shadow: inset 0 0 0 2px var(--ink); }
+table.analogy td, table.analogy th { text-align: left; }
+
+.two { display: grid; grid-template-columns: 3fr 1fr; gap: 16px; align-items: start; }
+@media (max-width: 760px) { .two { grid-template-columns: 1fr; } }
+canvas.square { aspect-ratio: 1 / 1; cursor: default; touch-action: auto; max-width: 260px; }
+.note { font-size: .85rem; color: var(--muted); margin-top: 8px; }
+
+.films { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; margin-top: 18px; padding: 0; list-style: none; }
+.films li { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; font-size: .92rem; }
+.films b { font-family: var(--serif); display: block; font-size: 1.05rem; }
+.films span { color: var(--muted); font-size: .82rem; }
+footer h2 { font-size: 1.2rem; color: var(--ink); }
+footer ul { padding-left: 1.2em; }
+@media (max-width: 760px) { canvas.wide { aspect-ratio: 4 / 3; } }
+.status { margin: 0; min-height: 1.4em; font-size: .95rem; font-weight: 600; }
+.status.ok { color: var(--ink); }
+.status.ko { color: var(--muted); text-decoration: underline wavy; text-underline-offset: 4px; }
+[hidden] { display: none !important; }
+
+/* Sezione 1: disegno del mondo di Flatland */
+.flat-fig { margin-top: 22px; }
+.flat-fig svg { width: 100%; max-width: 720px; height: auto; display: block; margin: 0 auto; }
+.flat-fig figcaption { margin-top: 10px; max-width: 52em; }
+
+/* Sezione 1: introduzione alla tabella dell'analogia */
+.analogy-intro { max-width: 46em; margin: 30px 0 4px; }
+.analogy-intro h3 { font-family: var(--serif); font-size: 1.2rem; margin: 0 0 8px; }
+
+/* ---------- Una sezione per pagina (js/pagine.js) ---------- */
+[hidden] { display: none !important; }
+html.paged main > section.module:not(.current),
+html.paged main > .chapter-head:not(.current) { display: none; }
+html.paged main > section.module { border-bottom: 0; padding-top: 18px; }
+html.paged main > .chapter-head { padding-top: 30px; border-top: 0; }
+html.paged main > .chapter-head + section.module { padding-top: 8px; }
+.start { display: none; margin: 30px 0 4px; text-align: center; }
+html.paged .start { display: block; }
+.btn-start {
+  display: inline-block; padding: 11px 20px; border-radius: 10px;
+  background: var(--ink); color: #fff; text-decoration: none; font-weight: 600;
+}
+.btn-start:hover { background: #33405a; }
+.page-top {
+  display: none; align-items: center; gap: 14px; justify-content: space-between;
+  padding: 18px 0 14px; border-bottom: 1px solid var(--line);
+  font-size: .88rem; color: var(--muted);
+}
+html.paged .page-top { display: flex; }
+.page-top a { color: var(--ink); text-decoration: none; }
+.page-top .page-home { font-weight: 600; }
+.page-top .page-count { margin-left: auto; }
+.page-arrows { display: inline-flex; gap: 6px; }
+.page-arrows a, .page-arrows span {
+  display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px;
+  border-radius: 8px; border: 1px solid var(--line); font-size: 1.25rem; line-height: 1;
+}
+.page-arrows span { border-color: transparent; }
+.page-arrows a:hover { border-color: var(--ink); }
+.page-nav { display: none; gap: 14px; margin-top: 36px; }
+html.paged .page-nav { display: flex; }
+.page-nav a {
+  flex: 1; display: flex; flex-direction: column; gap: 3px; padding: 14px 18px;
+  border: 1px solid var(--line); border-radius: 12px; background: var(--card);
+  color: var(--ink); text-decoration: none;
+}
+.page-nav a:hover { border-color: var(--ink); }
+.page-nav .next { text-align: right; }
+.page-nav small { color: var(--muted); font-size: .82rem; }
+.page-nav span { font-family: var(--serif); font-weight: 600; font-size: 1.08rem; }
+@media (max-width: 560px) { .page-nav { flex-direction: column; } }
+
+/* ---------- Indice illustrato: il percorso ---------- */
+.map { margin-top: 30px; }
+.map-path { margin: 0 0 8px; padding: 14px 10px 4px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; }
+.map-banner { width: 100%; height: auto; display: block; font-family: inherit; }
+.map-chapter { margin: 30px 0 12px; font-family: var(--serif); font-size: 1.25rem; font-weight: 600; }
+.map-chapter a { color: var(--ink); text-decoration: none; }
+.map-chapter a:hover { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; }
+.map-chapter small {
+  display: block; font-family: inherit; font-size: .72rem; font-weight: 600; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--muted); margin-bottom: 2px;
+}
+.stations {
+  list-style: none; margin: 0; padding: 0; overflow: hidden;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 22px;
+}
+.stations li { position: relative; }
+/* il filo tratteggiato che collega una tappa alla successiva */
+.stations li:not(:last-child)::after {
+  content: ""; position: absolute; top: 50%; left: 100%; width: 22px;
+  border-top: 2px dotted #cbbfa6;
+}
+.stations a {
+  display: flex; align-items: center; gap: 12px; height: 100%; box-sizing: border-box;
+  padding: 10px 14px 10px 10px; border-radius: 14px; border: 1px solid var(--line); background: var(--card);
+  color: var(--ink); text-decoration: none; transition: transform .15s, border-color .15s, box-shadow .15s;
+}
+.stations a:hover, .stations a:focus-visible {
+  border-color: var(--ink); transform: translateY(-2px); box-shadow: 0 6px 16px rgba(29, 37, 51, .08);
+}
+.st-ico { flex: 0 0 56px; height: 56px; border-radius: 12px; background: var(--paper); display: grid; place-items: center; }
+.st-ico svg { width: 48px; height: 48px; display: block; }
+.st-txt { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.st-n { font-family: var(--serif); font-weight: 700; font-size: .85rem; color: var(--muted); }
+.st-txt b { font-family: var(--serif); font-size: 1.02rem; line-height: 1.2; }
+.st-txt small { font-size: .8rem; color: var(--muted); line-height: 1.3; }
+@media (max-width: 860px) { .stations { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 540px) { .stations { grid-template-columns: 1fr; } .stations li::after { display: none; } }
+@media (max-width: 640px) {
+  .map-path { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .map-banner { min-width: 620px; }
+}
+
+/* Sezione 3: spiegazione preliminare dell'animazione */
+.intro-steps { max-width: 46em; margin: 22px 0 18px; }
+.intro-steps h3 { font-family: var(--serif); font-size: 1.15rem; margin: 18px 0 8px; }
+.intro-steps h3:first-child { margin-top: 0; }
+.intro-steps ol, .intro-steps ul { margin: 0 0 .8em; padding-left: 1.3em; }
+.intro-steps li { margin-bottom: .3em; }
+.intro-steps .tablebox { margin-bottom: 12px; }
+.intro-steps table.grid { min-width: 0; }
+
+/* Avviso in rosso (richiesto esplicitamente): le estremita' non si possono incollare */
+.readout .warn {
+  display: inline-block; padding: 8px 14px; border-radius: 10px;
+  background: #fbecea; border: 1px solid #efc4bf; border-left: 5px solid var(--w); color: var(--w);
+  font-size: .98rem; line-height: 1.45;
+}
+
+/* Legenda dei colori all'inizio delle sezioni che usano le direzioni */
+.dir-legend { margin: -4px 0 18px; }
+.dir-legend .legend { margin-top: 0; }
+
+/* Indice: la sezione 12 sta a parte, sotto i due capitoli */
+.map-extra { margin-top: 34px; padding-top: 4px; border-top: 1px dashed #cbbfa6; }
+
+/* Link dentro le spiegazioni: inchiostro, non blu (i colori sono solo per le direzioni) */
+.why-body a, .intro-steps a, .module-head a { color: var(--ink); text-decoration: underline; text-decoration-color: #cbbfa6; text-underline-offset: 3px; }
+.why-body a:hover, .intro-steps a:hover, .module-head a:hover { text-decoration-color: var(--ink); }
+.why-body h4 { font-family: var(--serif); font-size: .98rem; font-style: italic; margin: 14px 0 4px; }
+
+/* Sezione 13: link sotto ogni film */
+.films .film-links { display: block; margin-top: 8px; font-size: .82rem; color: var(--muted); }
+.films .film-links a { color: var(--ink); text-decoration: underline; text-decoration-color: #cbbfa6; text-underline-offset: 3px; }
+.films .film-links a:hover { text-decoration-color: var(--ink); }
+
+/* tabella della sezione 6: sotto il nome n-cubo, il nome comune */
+#costruzione table.grid th small { display: block; font-family: var(--sans, inherit); font-size: .72rem; font-weight: 400; font-style: italic; color: var(--muted); }
