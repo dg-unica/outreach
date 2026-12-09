@@ -313,10 +313,10 @@ html.paged .page-nav { display: flex; }
 .intro-steps .tablebox { margin-bottom: 12px; }
 .intro-steps table.grid { min-width: 0; }
 
-/* Avviso in rosso (richiesto esplicitamente): le estremita' non si possono incollare */
+/* Avviso in blu (il rosso sembrava un errore del codice) */
 .readout .warn {
   display: inline-block; padding: 8px 14px; border-radius: 10px;
-  background: #fbecea; border: 1px solid #efc4bf; border-left: 5px solid var(--w); color: var(--w);
+  background: #eaf0f8; border: 1px solid #c3d2e6; border-left: 5px solid var(--x); color: var(--x);
   font-size: .98rem; line-height: 1.45;
 }
 
