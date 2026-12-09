@@ -115,7 +115,7 @@
   request();
 })();
 
-/* Dimensioni con la virgola: triangolo di Sierpinski e curva di Koch. */
+/* Dimensioni con la virgola: insieme di Cantor, curva di Koch, triangolo di Sierpinski. */
 (function () {
   'use strict';
   var G = window.Geo, C = G.COL;
@@ -124,7 +124,7 @@
   var cv = root.querySelector('canvas');
   var slider = root.querySelector('input[name=liv]');
   var readout = root.querySelector('.readout');
-  var kind = 'sierpinski';
+  var kind = 'cantor';
 
   function sierp(ctx, a, b, c, n) {
     if (n === 0) {
@@ -143,6 +143,13 @@
     koch(pts, a, p1, n - 1); koch(pts, p1, p2, n - 1); koch(pts, p2, p3, n - 1); koch(pts, p3, b, n - 1);
   }
 
+  // breve spiegazione di che cosa si fa a ogni passo
+  function descr(n, start, rule) {
+    return '<span class="fr-descr">' + (n === 0
+      ? 'Partiamo da ' + start + '. A ogni passo ' + rule + '. Sposta il cursore per costruire i passi.'
+      : 'Passo ' + n + ': ' + rule + '.') + '</span>';
+  }
+
   function draw() {
     var n = Math.round(+slider.value);
     var f = G.fitCanvas(cv), ctx = f.ctx, W = f.W, H = f.H;
@@ -153,9 +160,12 @@
       ctx.beginPath();
       sierp(ctx, [x0, y0], [x0 + side, y0], [x0 + side / 2, y0 - side * Math.sqrt(3) / 2], n);
       ctx.fill();
-      readout.innerHTML = 'Ogni passo: <b>3</b> copie, ridotte di <b>1/2</b> &nbsp;&middot;&nbsp; ' +
+      readout.innerHTML = descr(n, 'un <b>triangolo pieno</b>',
+        'in ogni triangolo nero uniamo i punti medi dei lati e <b>togliamo il triangolo centrale</b>: ' +
+        'restano 3 triangoli con il lato dimezzato') +
+        'Ogni passo: <b>3</b> copie, ridotte di <b>1/2</b> &nbsp;&middot;&nbsp; ' +
         '<span class="formula">3 = 2<sup>D</sup> &rArr; D = log 3 / log 2 &asymp; 1,585</span>' +
-        '<br><small>Al passo ' + n + ': ' + Math.pow(3, n) + ' triangoli di lato 1/' + Math.pow(2, n) + '</small>';
+        '<br><small>' + (n ? 'Al passo ' + n + ': ' + Math.pow(3, n) + ' triangoli di lato 1/' + Math.pow(2, n) : 'All\u2019inizio: 1 triangolo di lato 1') + '</small>';
     } else if (kind === 'cantor') {
       // Tutti i passi, uno sotto l'altro: da ogni segmento si toglie il terzo centrale.
       var Lc = W * 0.86, xc = (W - Lc) / 2, rows = 6;
@@ -170,9 +180,12 @@
         segs.forEach(function (sg) { var t = (sg[1] - sg[0]) / 3; next.push([sg[0], sg[0] + t], [sg[1] - t, sg[1]]); });
         segs = next;
       }
-      readout.innerHTML = 'Ogni passo: <b>2</b> copie, ridotte di <b>1/3</b> &nbsp;&middot;&nbsp; ' +
+      readout.innerHTML = descr(n, 'un <b>segmento</b>',
+        'dividiamo ogni segmento in tre parti uguali e <b>togliamo quella centrale</b>: restano 2 pezzi lunghi 1/3. ' +
+        'Ogni riga del disegno è un passo') +
+        'Ogni passo: <b>2</b> copie, ridotte di <b>1/3</b> &nbsp;&middot;&nbsp; ' +
         '<span class="formula">2 = 3<sup>D</sup> &rArr; D = log 2 / log 3 &asymp; 0,631</span>' +
-        '<br><small>Al passo ' + n + ': ' + Math.pow(2, n) + ' segmenti di lunghezza 1/' + Math.pow(3, n) + '</small>';
+        '<br><small>' + (n ? 'Al passo ' + n + ': ' + Math.pow(2, n) + ' segmenti di lunghezza 1/' + Math.pow(3, n) : 'All\u2019inizio: 1 segmento di lunghezza 1') + '</small>';
     } else {
       var L = Math.min(W * 0.84, H * 1.5);
       var a = [(W - L) / 2, H * 0.68], b = [(W + L) / 2, H * 0.68];
@@ -182,9 +195,12 @@
       pts.forEach(function (p, i) { if (i) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]); });
       ctx.lineWidth = n > 4 ? 1.2 : 2;
       ctx.stroke();
-      readout.innerHTML = 'Ogni passo: <b>4</b> copie, ridotte di <b>1/3</b> &nbsp;&middot;&nbsp; ' +
+      readout.innerHTML = descr(n, 'un <b>segmento</b>',
+        'dividiamo ogni segmento in tre parti uguali e al posto di quella centrale mettiamo una <b>punta</b>: ' +
+        'due lati di un triangolo equilatero. Da ogni segmento ne nascono 4, lunghi 1/3') +
+        'Ogni passo: <b>4</b> copie, ridotte di <b>1/3</b> &nbsp;&middot;&nbsp; ' +
         '<span class="formula">4 = 3<sup>D</sup> &rArr; D = log 4 / log 3 &asymp; 1,262</span>' +
-        '<br><small>Al passo ' + n + ': ' + Math.pow(4, n) + ' segmenti di lunghezza 1/' + Math.pow(3, n) + '</small>';
+        '<br><small>' + (n ? 'Al passo ' + n + ': ' + Math.pow(4, n) + ' segmenti di lunghezza 1/' + Math.pow(3, n) : 'All\u2019inizio: 1 segmento di lunghezza 1') + '</small>';
     }
   }
   var request = G.redrawer(draw, [cv]);
@@ -192,7 +208,7 @@
   G.segmented(root, 'data-fr', function (v) {
     kind = v;
     slider.max = v === 'sierpinski' ? 8 : (v === 'koch' ? 6 : 5);
-    if (+slider.value > +slider.max) slider.value = slider.max;
+    slider.value = 0;   // cambiando frattale si riparte dall'inizio
     request();
   });
   request();

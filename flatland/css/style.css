@@ -341,3 +341,7 @@ html.paged .page-nav { display: flex; }
 #costruzione table.grid th small { display: block; font-family: var(--sans, inherit); font-size: .72rem; font-weight: 400; font-style: italic; color: var(--muted); }
 .download { margin: 16px 0 4px; text-align: center; }
 .why-body a.btn-start { color: #fff; text-decoration: none; }
+
+/* Sezione 4: che cosa si fa a ogni passo del frattale */
+.readout .fr-descr { display: block; margin-bottom: 6px; font-size: .98rem; line-height: 1.45; }
+.readout .fr-descr b { font-family: inherit; font-size: inherit; }

@@ -52,6 +52,7 @@
     x = (1 - ph.q2) * x + ph.q2 * R * Math.cos(t);
     y = (1 - ph.q2) * y + ph.q2 * R * Math.sin(t);
     z *= 1 - ph.q3;
+    if (ph.sc) { x *= ph.sc; y *= ph.sc; }   // nodo allentato: i lacci si allargano, gli incroci restano
     return { p: [x, y, z], w: w };
   }
 
@@ -70,9 +71,20 @@
     }
     if (kind === 'trifoglio') {
       if (mode === 'no') {
-        var tr = clamp01((t - 0.6) / 0.4);
-        return { p: (PCONTACT - 0.04) * smooth((t - 0.1) / 0.5) + 0.04 * Math.sin(Math.PI * tr), wf: 0, q1: 0, q2: 0, q3: 0,
-          t: t, attempt: t >= 0.6 };
+        // piu' tentativi: si spinge fino all'urto, si torna indietro, si allenta il nodo e si riprova
+        var PMAX = PCONTACT - 0.02, pp, tryN = 0;
+        if (t < 0.26) { pp = PMAX * smooth((t - 0.05) / 0.19); tryN = 1; }
+        else {
+          var u = (t - 0.26) / 0.2, k = Math.floor(u);   // tentativi 2, 3, 4 (ognuno lungo 0.2)
+          if (k > 2) { pp = PMAX; tryN = 4; }
+          else { var f = u - k; pp = PMAX * (1 - 0.8 * Math.pow(Math.sin(Math.PI * f), 2)); tryN = 2 + k; }
+        }
+        // piccolo rimbalzo appena dopo ogni urto
+        var hit = [0.24, 0.46, 0.66, 0.86].reduce(function (a, h) {
+          var d = t - h; return d > 0 && d < 0.035 ? a + 0.03 * Math.sin(Math.PI * d / 0.035) : a;
+        }, 0);
+        var sc = 1 + 0.35 * smooth((t - 0.3) / 0.12) * (1 - smooth((t - 0.88) / 0.1));
+        return { p: pp - hit, wf: 0, q1: 0, q2: 0, q3: 0, sc: sc, t: t, tryN: tryN, attempt: t >= 0.9 };
       }
       var p = smooth((t - 0.08) / 0.32);
       return { p: p, wf: mode === 'si' ? Math.sin(Math.PI * p) : 0,
@@ -193,7 +205,12 @@
           msg = '<span class="warn">&#9888; <b>Non si scioglie!</b> Restando nello spazio i due tratti del filo si urtano: ' +
             'per passare uno accanto all’altro serve la quarta dimensione (oppure un taglio).</span>';
           st = 'nodo: ✘ ancora annodato';
-        } else msg = 'Spingiamo il tratto in alto verso il basso, attraverso l’incrocio…';
+        } else if (ph.tryN === 1) msg = '<b>Primo tentativo.</b> Spingiamo il tratto in alto verso il basso, attraverso l’incrocio… ' +
+          'ma urta il tratto di sotto';
+        else if (ph.tryN === 2) msg = '<b>Secondo tentativo.</b> Torniamo indietro e <b>allentiamo il nodo</b>: i lacci si allargano… ' +
+          'ma all’incrocio i due tratti si urtano ancora';
+        else if (ph.tryN === 3) msg = '<b>Terzo tentativo.</b> Prendiamo la rincorsa e spingiamo più forte…';
+        else msg = '<b>Ultimo tentativo.</b> Ancora una spinta… niente da fare: un tratto non può passare attraverso l’altro';
       } else if (ph.p < 0.999) {
         msg = mode === 'si'
           ? 'Il tratto si sposta nella <b>quarta dimensione</b> (rosso): passa accanto all’altro tratto <b>senza toccarlo</b>…'
