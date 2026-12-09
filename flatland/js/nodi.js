@@ -12,12 +12,14 @@
   var G = window.Geo, C = G.COL;
   var root = document.getElementById('nodi');
   if (!root) return;
+  // nella sezione c'e' anche l'8 nel piano (nodo-piano.js): qui si usa solo la scheda dei nodi
+  root = root.querySelector('.card[data-nodi]') || root;
   var cv = root.querySelector('canvas');
   var slider = root.querySelector('input[name=t]');
   var readout = root.querySelector('.readout');
   var status = root.querySelector('.status');
 
-  var kind = 'trifoglio';  // trifoglio | anelli
+  var kind = 'trifoglio';  // trifoglio | anelli | falso
   var mode = 'no';         // no | si | taglio
   var FRONT = '#efe4cc', DARK = '#5b6475';
   var RT = 0.19;           // raggio del tubo
@@ -61,6 +63,11 @@
   // Fasi a partire dal cursore.
   function phases() {
     var t = +slider.value / 100;
+    // falso nodo: il trifoglio con un incrocio gia' cambiato. Si scioglie restando nello spazio
+    // (sono le ultime fasi del trifoglio, gia' controllate: il filo non tocca mai se stesso)
+    if (kind === 'falso') {
+      return { p: 1, wf: 0, q1: smooth((t - 0.1) / 0.25), q2: smooth((t - 0.38) / 0.4), q3: smooth((t - 0.8) / 0.2), t: t };
+    }
     if (kind === 'trifoglio') {
       if (mode === 'no') {
         var tr = clamp01((t - 0.6) / 0.4);
@@ -143,9 +150,9 @@
   function draw() {
     var f = G.fitCanvas(cv), ctx = f.ctx, W = f.W, H2 = f.H;
     var ph = phases(), items = [];
-    var s = Math.min(W, H2) / (kind === 'trifoglio' ? 7.4 : 6.2);
+    var s = Math.min(W, H2) / (kind === 'anelli' ? 6.2 : 7.4);
     var view = { W: W, H: H2, s: s, cyw: Math.cos(cam.yaw), syw: Math.sin(cam.yaw), cp: Math.cos(cam.pitch), sp: Math.sin(cam.pitch) };
-    if (kind === 'trifoglio') {
+    if (kind !== 'anelli') {
       tube(function (t) { return trefoil(t, ph); }, 360, 16, items, view);
     } else {
       var sh = -ph.X / 2;   // la coppia resta al centro del disegno
@@ -168,7 +175,17 @@
 
   function explain(ph) {
     var msg = '', st = '', t = ph.t;
-    if (kind === 'trifoglio') {
+    if (kind === 'falso') {
+      if (t < 0.1) msg = 'Questo filo sembra un <b>trifoglio</b>: tre incroci, come prima. Ma guarda bene: in uno dei tre ' +
+        'il tratto passa <b>sotto</b> invece che sopra. &Egrave; davvero annodato?';
+      else if (ph.q2 < 0.001) msg = 'Tiriamo il filo <b>restando nello spazio</b>, senza tagli e senza quarta dimensione&hellip;';
+      else if (ph.q3 < 0.999) msg = '&hellip;nessun tratto deve attraversare l&rsquo;altro: il filo si allarga e si distende&hellip;';
+      else {
+        msg = 'Era un <b>falso nodo</b>: si &egrave; sciolto restando nello spazio. Dal disegno non sempre si capisce se un filo ' +
+          '&egrave; annodato: per questo servono strumenti come i tre stili della spiegazione qui sotto.';
+        st = 'falso nodo: ✔ sciolto (era già un anello)';
+      }
+    } else if (kind === 'trifoglio') {
       if (t < 0.08) msg = 'Ecco il <b>nodo a trifoglio</b>: un filo chiuso con tre incroci. Per scioglierlo basta ' +
         'cambiare un incrocio: il tratto che passa <b>sopra</b> deve finire <b>sotto</b>';
       else if (mode === 'no') {
@@ -216,7 +233,13 @@
   var request = G.redrawer(draw, [cv]);
   G.orbit(cv, cam, request);
   slider.addEventListener('input', request);
-  G.segmented(root, 'data-nodo', function (v) { kind = v; slider.value = 0; request(); });
+  var modeBox = root.querySelector('.seg[aria-label="Come provare"]');
+  G.segmented(root, 'data-nodo', function (v) {
+    kind = v; slider.value = 0;
+    // il falso nodo si scioglie da solo nello spazio: la scelta del modo non serve
+    if (modeBox) modeBox.style.display = v === 'falso' ? 'none' : '';
+    request();
+  });
   G.segmented(root, 'data-modo', function (v) { mode = v; slider.value = 0; request(); });
   G.animator(slider, root.querySelector('.play'), 0.12, draw, ['▶ Prova a sciogliere', '❚❚ Pausa']);
   request();
